@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Your LeTourneau ICS Files</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('myFile').addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        document.getElementById('fileContent').innerText = e.target.result; // File content as a string
+                    };
+                    reader.readAsText(file); // Reads the file as text
+                } else {
+                    document.getElementById('fileContent').innerText = 'No file selected';
+                }
+            });
+        });
+        function testFunction(a) {
+            document.getElementById("test").innerHTML = a * a;
+        }
+    </script>
+</head>
+<body>
+
+<h1>Edit Your ICS Files!</h1>
+<p id="test">Input your files here:</p>
+<form>
+    <label for="myFile">Select a file:</label>
+    <input type="file" id="myFile" name="myFile">
+</form>
+<button type="button" onclick="testFunction(5)">Click Me!</button>
+<!--<p id="fileContent">File content will appear here.</p>-->
+
+
+</body>
+</html>
